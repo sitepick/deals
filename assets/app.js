@@ -77,8 +77,12 @@
       popularity: Number.isFinite(Number(raw.popularity)) ? Number(raw.popularity) : 0,
       checkedAt: String(raw.checked_at || raw.checkedAt || '').trim(),
       affiliateUrl: safeUrl(raw.affiliate_url || raw.url),
+      image: String(raw.image || '').trim(),
       haystack: ''
     };
+    p.imageSrc = /^[a-z0-9/_.-]+\.(jpg|jpeg|png|webp|svg)$/i.test(p.image)
+      ? p.image
+      : 'assets/products/placeholder-' + p.category + '.svg';
     p.keywords = String(raw.keywords || '');
     p.haystack = [p.name, p.brand, p.spec, p.keywords, p.categoryLabel, p.delivery]
       .join(' ').toLowerCase();
@@ -110,11 +114,14 @@
 
     return (
       '<article class="card" data-id="' + escapeHtml(p.id) + '" data-category="' + escapeHtml(p.category) + '">' +
+        '<a class="card-media" href="p/' + escapeHtml(p.id) + '/" tabindex="-1" aria-hidden="true">' +
+          '<img src="' + escapeHtml(p.imageSrc) + '" alt="' + escapeHtml(p.name) + '" width="400" height="400" loading="lazy" decoding="async">' +
+        '</a>' +
         '<div class="card-top">' +
           '<span class="badge badge-' + escapeHtml(p.category) + '">' + escapeHtml(p.categoryLabel) + '</span>' +
           '<span class="delivery' + deliveryPlain + '">' + escapeHtml(p.delivery) + '</span>' +
         '</div>' +
-        '<h3 class="card-name">' + escapeHtml(p.name) + '</h3>' +
+        '<h3 class="card-name"><a class="card-title" href="p/' + escapeHtml(p.id) + '/">' + escapeHtml(p.name) + '</a></h3>' +
         specHtml +
         '<div class="price-row">' + discountHtml +
           '<span class="price">' + nf.format(p.price) + '<span class="won">원</span></span>' +
@@ -127,6 +134,9 @@
             'aria-label="' + escapeHtml(p.name) + ' 쿠팡에서 가격 확인 (새 창)">' +
             '쿠팡에서 가격 확인' +
             '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>' +
+          '</a>' +
+          '<a class="card-detail" href="p/' + escapeHtml(p.id) + '/" aria-label="' + escapeHtml(p.name) + ' 상세 가격 정보와 추이 보기">' +
+            '상세·가격추이' +
           '</a>' +
         '</div>' +
       '</article>'

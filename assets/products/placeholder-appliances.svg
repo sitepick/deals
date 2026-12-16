@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="상품 사진 준비 중">
+  <rect width="400" height="400" fill="#f4f5f7"/>
+  <g fill="none" stroke="#9aa4b6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="120" width="144" height="170" rx="18"/>
+    <path d="M128 176h144"/>
+    <circle cx="200" cy="228" r="26"/>
+    <path d="M160 148h18M222 148h18"/>
+  </g>
+  <text x="200" y="330" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="26" fill="#6b7280">가전</text>
+</svg>
